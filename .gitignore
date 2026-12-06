@@ -1,9 +1,23 @@
-.claude/
+# build directories
+build/
+out/
 .cache/
-/reference/
-/build/
-/project/external/
+.ccache/
 
-# 临时交接文档（重构期间，非仓库正式内容，见 REFACTOR-HANDOFF.md 自述）
-/REFACTOR-HANDOFF.md
-/refactor-handoff/
+# editor / IDE
+.vscode/
+
+# python
+__pycache__/
+.venv/
+
+# DSH 在本仓的目录（记忆、私有工作配置）
+/.dsh/
+
+# 视频教学代码里还没公开的部分
+/example/video/legacy/miniwget/
+
+# 文档站点（VitePress，配置在 site/.vitepress/，依赖装在仓根）
+node_modules/
+site/.vitepress/dist/
+site/.vitepress/cache/
