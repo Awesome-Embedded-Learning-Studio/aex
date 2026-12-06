@@ -11,7 +11,13 @@ out/
 __pycache__/
 .venv/
 
-# legacy 素材里的本地产物（不参与构建）
-/legacy/tutorial/DirScanner/build/
-/legacy/scripts/bilibili_data.json
-/legacy/miniwget/
+# DSH 在本仓的目录（记忆、私有工作配置）
+/.dsh/
+
+# 视频教学代码里还没公开的部分
+/example/video/legacy/miniwget/
+
+# 文档站点（VitePress，配置在 site/.vitepress/，依赖装在仓根）
+node_modules/
+site/.vitepress/dist/
+site/.vitepress/cache/

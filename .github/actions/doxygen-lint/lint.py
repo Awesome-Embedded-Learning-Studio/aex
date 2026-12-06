@@ -78,10 +78,6 @@ EXCLUDED_DIRS: Tuple[str, ...] = (
     ".notes",
     "node_modules",
     "build",
-    # aex: archived teaching material, not built, not linted
-    "legacy",
-    # aex: git submodules carry their own lint config
-    "project",
 )
 
 # File extensions to scan
