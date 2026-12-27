@@ -50,6 +50,18 @@ const tutorialDirs = () =>
     .sort()
 
 const sidebar: DefaultTheme.SidebarMulti = {
+  '/video/library/': [
+    {
+      text: '组件实践 · WeakPtr',
+      items: [
+        { text: '窗口关了，回调还会来吗？', link: '/video/library/00-weak-ptr/01-callback' },
+        { text: '标准库的弱指针够用吗？', link: '/video/library/00-weak-ptr/02-ownership' },
+        { text: '让旧回调失效', link: '/video/library/00-weak-ptr/03-state' },
+        { text: '手写引用计数', link: '/video/library/00-weak-ptr/04-manual' },
+        { text: '切换下载，登录状态怎么没了？', link: '/video/library/00-weak-ptr/05-integration' },
+      ],
+    },
+  ],
   [`/${LEGACY}/`]: [
     {
       text: '总览',
@@ -123,8 +135,20 @@ export default defineConfig({
   },
   themeConfig: {
     nav: [
-      { text: '视频总表', link: page(`${LEGACY}/video_list.md`) },
-      { text: '系列教程', link: page(`${LEGACY}/tutorial/ArgParser/README.md`) },
+      { text: '组件实践', link: '/video/library/00-weak-ptr/01-callback' },
+      { text: '项目实践', link: page(`${LEGACY}/TUTORIAL.md`) },
+      { text: '早期课程', items: [
+        { text: '视频总表', link: page(`${LEGACY}/video_list.md`) },
+        { text: '系列教程', link: page(`${LEGACY}/tutorial/ArgParser/README.md`) },
+      ] },
+      { text: '阅读指南', link: '/guide/reading' },
+      {
+        text: '参与贡献',
+        items: [
+          { text: '编写教材', link: '/guide/authoring' },
+          { text: '贡献指南', link: `${REPO_URL}/blob/${gitRef}/CONTRIBUTING.md` },
+        ],
+      },
       {
         text: 'aex 仓库',
         link: REPO_URL,

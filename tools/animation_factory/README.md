@@ -1,5 +1,7 @@
 # Animation Factory
 
+> yes even the way we make videos are open sources. you can make your agent make the videos by yourself to seek for understanding of aex
+
 Animation Factory 是给教学视频创作者用的 Python 组件库。你可以按口播时间编排动作，在 CPU 上用 Pillow 或 Skia 渲染单帧和视频。它独立于 AEX 的 C++ 构建。
 
 ## 预览一段代码讲解

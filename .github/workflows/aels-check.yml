@@ -13,9 +13,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/format-check
         with:
-          # include/v0.1.0/ 是冻结的旧版头, 字节与下游 vendor 副本一致, 不格式化。
           # example/video/ 是视频教学代码, 不参与库的构建, 也不进格式检查。
-          exclude: 'include/v0.1.0/** example/video/**'
+          exclude: 'example/video/**'
 
   doxygen:
     name: doxygen-lint

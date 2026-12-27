@@ -21,3 +21,6 @@ __pycache__/
 node_modules/
 site/.vitepress/dist/
 site/.vitepress/cache/
+
+# animy_maker 每次编译都会重新生成 posters/，静态兜底由站点构建的首帧接管
+site/.vitepress/theme/components/animations/generated/posters/

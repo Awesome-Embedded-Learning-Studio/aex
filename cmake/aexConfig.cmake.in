@@ -4,20 +4,10 @@ include("${CMAKE_CURRENT_LIST_DIR}/aexCoreTargets.cmake" OPTIONAL)
 include("${CMAKE_CURRENT_LIST_DIR}/aexHostTargets.cmake" OPTIONAL)
 
 set(aex_core_FOUND FALSE)
-set(aex_patterns_FOUND FALSE)
-set(aex_aex_FOUND FALSE)
 set(aex_host_FOUND FALSE)
 
 if(TARGET aex::core)
     set(aex_core_FOUND TRUE)
-endif()
-
-if(TARGET aex::patterns)
-    set(aex_patterns_FOUND TRUE)
-endif()
-
-if(TARGET aex::aex)
-    set(aex_aex_FOUND TRUE)
 endif()
 
 if(TARGET aex::host)
