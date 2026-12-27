@@ -14,7 +14,7 @@ inputs:
     required: false
     default: ''
   exclude:
-    description: "排除的 pathspec,空格分隔,git 语法(如 'include/v0.1.0/**')"
+    description: "排除的 pathspec,空格分隔,git 语法(如 'example/video/**')"
     required: false
     default: ''
   diff-only:

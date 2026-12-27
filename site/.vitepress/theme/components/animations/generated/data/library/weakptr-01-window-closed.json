@@ -1,0 +1,336 @@
+{
+ "version": 1,
+ "id": "weakptr-01-window-closed",
+ "title": "窗口关了，照片才下完",
+ "subtitle": "回调执行时，它要改的窗口已经没了",
+ "source": "projects/aex-library-weak-ptr/02-dsl/weakptr-01-window-closed.yaml",
+ "backend": "web",
+ "template": "freeform",
+ "frame": {
+  "w": 14.2222,
+  "h": 8.0
+ },
+ "palette": {
+  "bg": "#111521",
+  "bgRaised": "#171D2D",
+  "text": "#F4F6FB",
+  "muted": "#98A2B8",
+  "fill": "#66D9EF",
+  "fillEdge": "#2E9DC2",
+  "emptyEdge": "#43506A",
+  "grow": "#FFB86C",
+  "numOnFill": "#0B1E27",
+  "ok": "#72D49A",
+  "bad": "#FF6B7A",
+  "cardBg": "#1B2234"
+ },
+ "actors": {
+  "title": {
+   "kind": "text",
+   "text": "窗口关了，照片才下完",
+   "x": 0.0,
+   "y": 3.4324,
+   "fs": 0.32,
+   "color": "#F4F6FB",
+   "mono": false,
+   "anchor": "middle",
+   "w": 4.224,
+   "h": 0.4352
+  },
+  "sub": {
+   "kind": "text",
+   "text": "回调执行时，它要改的窗口已经没了",
+   "x": 0.0,
+   "y": 2.8988,
+   "fs": 0.2,
+   "color": "#98A2B8",
+   "mono": false,
+   "anchor": "middle",
+   "w": 4.224,
+   "h": 0.272
+  },
+  "show:window_card": {
+   "kind": "code",
+   "fs": 0.2,
+   "lh": 0.258,
+   "variant": "default",
+   "pitch": 0.478,
+   "gutW": 0.1056,
+   "bodyW": 1.98,
+   "w": 2.9056,
+   "h": 1.256,
+   "rows": [
+    {
+     "text": "窗口对象 window",
+     "w": 1.98
+    },
+    {
+     "text": "progress = 0",
+     "w": 1.584
+    }
+   ],
+   "cx": -3.2,
+   "cy": 0.0
+  },
+  "show:closed": {
+   "kind": "text",
+   "text": "window closed（窗口已销毁）",
+   "x": -3.2,
+   "y": 0.0,
+   "fs": 0.2,
+   "color": "#F4F6FB",
+   "mono": false,
+   "anchor": "middle",
+   "w": 3.46,
+   "h": 0.272,
+   "id": "closed"
+  },
+  "show:cb": {
+   "kind": "code",
+   "fs": 0.2,
+   "lh": 0.258,
+   "variant": "danger",
+   "pitch": 0.478,
+   "gutW": 0.1056,
+   "bodyW": 3.036,
+   "w": 3.9616,
+   "h": 1.256,
+   "rows": [
+    {
+     "text": "on_download_finished();",
+     "w": 3.036
+    },
+    {
+     "text": "window.progress = 100;",
+     "w": 2.904
+    }
+   ],
+   "cx": 3.2,
+   "cy": 0.0
+  },
+  "show:reach": {
+   "kind": "arrow",
+   "x1": 1.0392,
+   "y1": 0.0,
+   "x2": -1.29,
+   "y2": 0.0,
+   "cx": -0.1254,
+   "cy": 0.0,
+   "w": 2.3292,
+   "h": 0.0,
+   "label": {
+    "text": "要改它",
+    "x": -0.1254,
+    "y": 0.3524,
+    "fs": 0.18,
+    "color": "#98A2B8",
+    "mono": false,
+    "anchor": "middle",
+    "w": 0.7128,
+    "h": 0.2448
+   }
+  },
+  "concl:0": {
+   "kind": "text",
+   "text": "回调照常执行，可它要改的窗口已经销毁",
+   "x": 0.0,
+   "y": 0.0882,
+   "fs": 0.24,
+   "color": "#FFB86C",
+   "mono": false,
+   "anchor": "middle",
+   "w": 5.7024,
+   "h": 0.3264
+  },
+  "concl:1": {
+   "kind": "text",
+   "text": "不加内存检查，程序不会报错",
+   "x": 0.0,
+   "y": -0.4882,
+   "fs": 0.24,
+   "color": "#F4F6FB",
+   "mono": false,
+   "anchor": "middle",
+   "w": 4.1184,
+   "h": 0.3264
+  }
+ },
+ "steps": [
+  {
+   "kind": "intro",
+   "label": "开场",
+   "note": "",
+   "duration": 2.55,
+   "speed": 1.0,
+   "events": [
+    {
+     "type": "write",
+     "target": "title",
+     "t": 0.0,
+     "dur": 1.55
+    },
+    {
+     "type": "fadein",
+     "target": "sub",
+     "t": 1.55,
+     "dur": 0.5
+    }
+   ]
+  },
+  {
+   "kind": "show",
+   "label": "亮相 窗口对象 window",
+   "note": "",
+   "duration": 2.19,
+   "speed": 1.0,
+   "events": [
+    {
+     "type": "code_show",
+     "target": "show:window_card",
+     "cx": -3.2,
+     "cy": 0.0,
+     "t": 0.0,
+     "dur": 2.19
+    }
+   ],
+   "beat": "establish"
+  },
+  {
+   "kind": "wait",
+   "label": "等待",
+   "note": "1.0s, 用户没等下完就关窗 直到 走到右花括号",
+   "duration": 1.0,
+   "speed": 1.0,
+   "events": [],
+   "beat": "close_window",
+   "state": "用户没等下完就关窗",
+   "until": "走到右花括号"
+  },
+  {
+   "kind": "hide",
+   "label": "收起 窗口对象 window",
+   "note": "",
+   "duration": 0.75,
+   "speed": 1.0,
+   "events": [
+    {
+     "type": "fadeout",
+     "target": "show:window_card",
+     "t": 0.35,
+     "dur": 0.4
+    }
+   ],
+   "beat": "close_window"
+  },
+  {
+   "kind": "show",
+   "label": "显示图例",
+   "note": "",
+   "duration": 2.4,
+   "speed": 1.0,
+   "events": [
+    {
+     "type": "write",
+     "target": "show:closed",
+     "t": 0.0,
+     "dur": 2.4
+    }
+   ],
+   "beat": "close_window"
+  },
+  {
+   "kind": "wait",
+   "label": "等待",
+   "note": "1.0s, 照片还在后台下载 直到 照片下完",
+   "duration": 1.0,
+   "speed": 1.0,
+   "events": [],
+   "beat": "download_continues",
+   "state": "照片还在后台下载",
+   "until": "照片下完"
+  },
+  {
+   "kind": "show",
+   "label": "亮相 on_download_finished();",
+   "note": "",
+   "duration": 2.8,
+   "speed": 1.0,
+   "events": [
+    {
+     "type": "code_show",
+     "target": "show:cb",
+     "cx": 3.2,
+     "cy": 0.0,
+     "t": 0.0,
+     "dur": 2.8
+    }
+   ],
+   "beat": "callback_runs"
+  },
+  {
+   "kind": "show",
+   "label": "连接 要改它",
+   "note": "",
+   "duration": 1.0,
+   "speed": 1.0,
+   "events": [
+    {
+     "type": "arrow_show",
+     "target": "show:reach",
+     "t": 0.0,
+     "dur": 0.6
+    }
+   ],
+   "beat": "callback_runs"
+  },
+  {
+   "kind": "wait",
+   "label": "停顿",
+   "note": "0.8s",
+   "duration": 0.8,
+   "speed": 1.0,
+   "events": [],
+   "beat": "verdict"
+  },
+  {
+   "kind": "conclude",
+   "label": "结论",
+   "note": "压轴结论墙",
+   "duration": 10.0,
+   "speed": 1.0,
+   "events": [
+    {
+     "type": "fadeout",
+     "target": "show:cb",
+     "t": 0.0,
+     "dur": 0.3
+    },
+    {
+     "type": "fadeout",
+     "target": "show:reach",
+     "t": 0.3,
+     "dur": 0.3
+    },
+    {
+     "type": "fadeout",
+     "target": "show:closed",
+     "t": 0.6,
+     "dur": 0.3
+    },
+    {
+     "type": "write",
+     "target": "concl:0",
+     "t": 0.9,
+     "dur": 2.4
+    },
+    {
+     "type": "write",
+     "target": "concl:1",
+     "t": 3.65,
+     "dur": 1.91
+    }
+   ],
+   "beat": "verdict"
+  }
+ ]
+}

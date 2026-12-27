@@ -7,8 +7,8 @@ import type MarkdownIt from 'markdown-it'
  * 做法与 Tutorial_AwesomeModernCPP 的 escape-cpp-templates 一致。
  */
 
-/** 文档里允许出现的 Vue 组件和自定义元素。 */
-const VUE_COMPONENTS = new Set(['Badge', 'ClientOnly', 'code-group', 'code-pane'])
+/** 文档里允许出现的 Vue 组件和自定义元素。Anim 是教学动画的嵌入组件，CallbackLab 是 01-callback 的交互实验台。 */
+const VUE_COMPONENTS = new Set(['Badge', 'ClientOnly', 'code-group', 'code-pane', 'Anim', 'CallbackLab', 'DownloadThreads'])
 
 const HTML_TAGS = new Set([
   'a', 'abbr', 'article', 'aside', 'audio',

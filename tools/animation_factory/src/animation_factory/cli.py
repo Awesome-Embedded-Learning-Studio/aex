@@ -17,7 +17,7 @@ from .checks import audit_video, check_scene
 def catalog(query=''):
     """Return the callable API with actual signatures and documentation."""
     result = {}
-    for mod in ('', 'annotations', 'motion', 'layout', 'widgets', 'diagrams', 'code',
+    for mod in ('', 'annotations', 'motion', 'effects', 'relations', 'layout', 'widgets', 'diagrams', 'code',
                 'editing', 'presentation', 'media', 'checks', 'raster'):
         module = importlib.import_module(__package__ + ('.' + mod if mod else ''))
         names = ('rasterize',) if mod == 'raster' else module.__all__

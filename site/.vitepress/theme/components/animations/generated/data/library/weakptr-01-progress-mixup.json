@@ -1,0 +1,295 @@
+{
+ "version": 1,
+ "id": "weakptr-01-progress-mixup",
+ "title": "照片下完了，视频的进度条跳到 100%",
+ "subtitle": "窗口一直开着，出问题的是回调的时机",
+ "source": "projects/aex-library-weak-ptr/02-dsl/weakptr-01-progress-mixup.yaml",
+ "backend": "web",
+ "template": "freeform",
+ "frame": {
+  "w": 14.2222,
+  "h": 8.0
+ },
+ "palette": {
+  "bg": "#111521",
+  "bgRaised": "#171D2D",
+  "text": "#F4F6FB",
+  "muted": "#98A2B8",
+  "fill": "#66D9EF",
+  "fillEdge": "#2E9DC2",
+  "emptyEdge": "#43506A",
+  "grow": "#FFB86C",
+  "numOnFill": "#0B1E27",
+  "ok": "#72D49A",
+  "bad": "#FF6B7A",
+  "cardBg": "#1B2234"
+ },
+ "actors": {
+  "title": {
+   "kind": "text",
+   "text": "照片下完了，视频的进度条跳到 100%",
+   "x": 0.0,
+   "y": 3.4324,
+   "fs": 0.32,
+   "color": "#F4F6FB",
+   "mono": false,
+   "anchor": "middle",
+   "w": 6.9056,
+   "h": 0.4352
+  },
+  "sub": {
+   "kind": "text",
+   "text": "窗口一直开着，出问题的是回调的时机",
+   "x": 0.0,
+   "y": 2.8988,
+   "fs": 0.2,
+   "color": "#98A2B8",
+   "mono": false,
+   "anchor": "middle",
+   "w": 4.488,
+   "h": 0.272
+  },
+  "progress": {
+   "kind": "text",
+   "counter": true,
+   "text": "progress = 0",
+   "x": 3.0,
+   "y": 1.7,
+   "fs": 0.3,
+   "color": "#F4F6FB",
+   "mono": true,
+   "anchor": "middle",
+   "w": 2.772,
+   "h": 0.3
+  },
+  "show:window_card": {
+   "kind": "code",
+   "fs": 0.2,
+   "lh": 0.258,
+   "variant": "default",
+   "pitch": 0.478,
+   "gutW": 0.1056,
+   "bodyW": 1.98,
+   "w": 2.9056,
+   "h": 1.256,
+   "rows": [
+    {
+     "text": "窗口对象 window",
+     "w": 1.98
+    },
+    {
+     "text": "file = \"video\"",
+     "w": 1.848
+    }
+   ],
+   "cx": -3.6,
+   "cy": 1.7
+  },
+  "show:photo_cb": {
+   "kind": "code",
+   "fs": 0.2,
+   "lh": 0.258,
+   "variant": "danger",
+   "pitch": 0.478,
+   "gutW": 0.1056,
+   "bodyW": 2.904,
+   "w": 3.8296,
+   "h": 1.256,
+   "rows": [
+    {
+     "text": "照片下载完成的回调",
+     "w": 2.376
+    },
+    {
+     "text": "window.progress = 100;",
+     "w": 2.904
+    }
+   ],
+   "cx": 0,
+   "cy": -2.0
+  },
+  "concl:0": {
+   "kind": "text",
+   "text": "进度条写着视频 100%，视频其实才下到 20%",
+   "x": 0.0,
+   "y": 0.0882,
+   "fs": 0.24,
+   "color": "#FFB86C",
+   "mono": false,
+   "anchor": "middle",
+   "w": 6.0912,
+   "h": 0.3264
+  },
+  "concl:1": {
+   "kind": "text",
+   "text": "窗口一直活着，错的是回调的时机",
+   "x": 0.0,
+   "y": -0.4882,
+   "fs": 0.24,
+   "color": "#F4F6FB",
+   "mono": false,
+   "anchor": "middle",
+   "w": 4.752,
+   "h": 0.3264
+  }
+ },
+ "steps": [
+  {
+   "kind": "intro",
+   "label": "开场",
+   "note": "",
+   "duration": 3.4,
+   "speed": 1.0,
+   "events": [
+    {
+     "type": "write",
+     "target": "title",
+     "t": 0.0,
+     "dur": 2.4
+    },
+    {
+     "type": "fadein",
+     "target": "sub",
+     "t": 2.4,
+     "dur": 0.5
+    },
+    {
+     "type": "fadein",
+     "target": "progress",
+     "t": 2.4,
+     "dur": 0.5
+    }
+   ]
+  },
+  {
+   "kind": "show",
+   "label": "亮相 窗口对象 window",
+   "note": "",
+   "duration": 2.43,
+   "speed": 1.0,
+   "events": [
+    {
+     "type": "code_show",
+     "target": "show:window_card",
+     "cx": -3.6,
+     "cy": 1.7,
+     "t": 0.0,
+     "dur": 2.43
+    }
+   ],
+   "beat": "establish"
+  },
+  {
+   "kind": "bump",
+   "label": "progress +20",
+   "note": "progress.progress",
+   "duration": 0.25,
+   "speed": 1.0,
+   "events": [
+    {
+     "type": "counter",
+     "target": "progress",
+     "text": "progress = 20",
+     "t": 0.0,
+     "dur": 0.25
+    }
+   ],
+   "beat": "video_downloading"
+  },
+  {
+   "kind": "wait",
+   "label": "等待",
+   "note": "1.2s, 视频还在下 直到 照片下完",
+   "duration": 1.2,
+   "speed": 1.0,
+   "events": [],
+   "beat": "video_downloading",
+   "state": "视频还在下",
+   "until": "照片下完"
+  },
+  {
+   "kind": "show",
+   "label": "亮相 照片下载完成的回调",
+   "note": "",
+   "duration": 2.8,
+   "speed": 1.0,
+   "events": [
+    {
+     "type": "code_show",
+     "target": "show:photo_cb",
+     "cx": 0,
+     "cy": -2.0,
+     "t": 0.0,
+     "dur": 2.8
+    }
+   ],
+   "beat": "photo_arrives"
+  },
+  {
+   "kind": "bump",
+   "label": "progress +80",
+   "note": "progress.progress",
+   "duration": 0.25,
+   "speed": 1.0,
+   "events": [
+    {
+     "type": "counter",
+     "target": "progress",
+     "text": "progress = 100",
+     "t": 0.0,
+     "dur": 0.25
+    }
+   ],
+   "beat": "wrong_write"
+  },
+  {
+   "kind": "wait",
+   "label": "停顿",
+   "note": "0.8s",
+   "duration": 0.8,
+   "speed": 1.0,
+   "events": [],
+   "beat": "verdict"
+  },
+  {
+   "kind": "conclude",
+   "label": "结论",
+   "note": "压轴结论墙",
+   "duration": 11.2,
+   "speed": 1.0,
+   "events": [
+    {
+     "type": "fadeout",
+     "target": "show:window_card",
+     "t": 0.0,
+     "dur": 0.3
+    },
+    {
+     "type": "fadeout",
+     "target": "show:photo_cb",
+     "t": 0.3,
+     "dur": 0.3
+    },
+    {
+     "type": "write",
+     "target": "concl:0",
+     "t": 0.6,
+     "dur": 2.4
+    },
+    {
+     "type": "write",
+     "target": "concl:1",
+     "t": 3.35,
+     "dur": 2.15
+    },
+    {
+     "type": "pulse",
+     "target": "progress",
+     "t": 8.2,
+     "dur": 1.0
+    }
+   ],
+   "beat": "verdict"
+  }
+ ]
+}
