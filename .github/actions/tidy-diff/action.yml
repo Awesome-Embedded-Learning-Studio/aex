@@ -29,8 +29,12 @@ inputs:
     description: '是否阻断(空字符串 = 只报告不阻断;填 check 名列表则阻断)'
     required: false
     default: ''
+  path-prefix-regex:
+    description: '从仓库根目录匹配路径前缀的 Python 正则，留空时不限目录'
+    required: false
+    default: ''
   exclude-dirs:
-    description: 'diff 排除目录(空格分隔,如 third_party 生成代码)'
+    description: '在任意层级排除指定目录，空格分隔'
     required: false
     default: ''
 
@@ -62,24 +66,35 @@ runs:
 
     - name: 'clang-tidy-diff on touched lines only'
       shell: bash
+      env:
+        PATH_PREFIX_REGEX: ${{ inputs.path-prefix-regex }}
+        EXCLUDE_DIRS: ${{ inputs.exclude-dirs }}
       run: |
         set -euo pipefail
         # inputs.base 是本地引用(如 origin/main): fetch 要远端分支名(剥前缀), diff 用原值。
         # fetch 失败不吞, 否则下一步 diff 拿不到基线只报得出玄学错误。
         base="${{ inputs.base }}"
         git fetch --no-tags --prune --depth=1 origin "${base#origin/}"
-        # 排除目录拼进选择正则(负向前瞻),clang-tidy-diff 没有独立 exclude 参数
+        # 让 Git 从完整差异识别跨目录重命名，再按新路径筛选，避免整份旧文件被当成新增。
         neg=''
-        for d in ${{ inputs.exclude-dirs }}; do
-          neg="$neg(?!.*$d/)"
+        read -ra excluded <<< "$EXCLUDE_DIRS"
+        for d in "${excluded[@]}"; do
+          neg+="(?!(?:.*/)?${d%/}/)"
         done
-        regex="^$neg.*\.(c|cc|cpp|cxx|h|hh|hpp)$"
+        regex="^${neg}(?:${PATH_PREFIX_REGEX}).*\.(c|cc|cpp|cxx|h|hh|hpp)$"
         wae=''
         if [ -n "${{ inputs.warnings-as-errors }}" ]; then
           wae="-warnings-as-errors=${{ inputs.warnings-as-errors }}"
         fi
         # 标准 diff 头(a/ b/)配 -p1, clang-tidy-diff.py 靠它剥前缀;
         # --no-prefix 会让 -p1 多剥一层真实目录(如 test/), 文件全找不到。
+        # 即使只分析项目代码，Clang 也会展开断言宏。只略去 GoogleTest
+        # 的宏展开说明及其源码摘录，保留调用点、告警和错误。
         git diff -U0 "${base}..." \
           | python3 "$TIDY_DIFF" -p1 -quiet \
-              -path "${{ inputs.build-dir }}" -regex "$regex" $wae
+              -path "${{ inputs.build-dir }}" -regex "$regex" $wae 2>&1 \
+          | awk '
+              /(^|\/)include\/(gtest|gmock)\/.*:[0-9]+:[0-9]+: note: expanded from macro / { skip = 1; next }
+              skip && /^[[:space:]]*[0-9]*[[:space:]]*\|/ { next }
+              { skip = 0; print }
+            '

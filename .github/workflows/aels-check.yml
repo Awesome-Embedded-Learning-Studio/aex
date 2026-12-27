@@ -34,5 +34,7 @@ jobs:
           fetch-depth: 0
       - uses: ./.github/actions/tidy-diff
         with:
+          path-prefix-regex: '(include/aex|src|test)/'
+          exclude-dirs: 'third_party vendor _deps build out'
           configure-command: cmake -S . -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
           build-command: cmake --build build -j

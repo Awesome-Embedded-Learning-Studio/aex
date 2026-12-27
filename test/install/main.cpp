@@ -2,7 +2,9 @@
 #include <aex/memory/layout.hpp>
 #include <utility>
 
-#ifdef EXPECT_HOST
+// Only the installed core-only consumer should reject the host headers.
+// Source-tree tools see the complete include directory.
+#ifndef EXPECT_CORE_ONLY
 #    include <aex/memory/weak_ptr/factory.hpp>
 #elif __has_include(<aex/memory/weak_ptr.hpp>) || __has_include(<aex/hosts/host_bindings.hpp>)
 #    error "Host headers installed in a core-only package"
